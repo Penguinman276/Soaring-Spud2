@@ -293,7 +293,7 @@ GameObject:
   - component: {fileID: 7133190898653505070}
   m_Layer: 0
   m_Name: UFO
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -334,6 +334,7 @@ MonoBehaviour:
   rb: {fileID: 7133190898653505070}
   player: {fileID: 0}
   Velo: 0
+  machineGun: {fileID: 0}
   detectionRange: 1000
   maxBank: 60
   cruiseThrottle: 0.75

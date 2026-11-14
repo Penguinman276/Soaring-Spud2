@@ -8,10 +8,11 @@ public class MachineGun : MonoBehaviour
 {
     public GameObject tracerPrefab;
     public Transform muzzle;
-    public float tracerSpeed = 300f;
+    public bool ispurchased;
+    public float tracerSpeed = 200f;
     public float tracerLifetime = 2.5f;
 
-    public float range;
+    public float range = 1000;
     public float firerate;
 
     private float hangtime;
@@ -48,32 +49,42 @@ public class MachineGun : MonoBehaviour
 
     void Squeeze()
     {
-        GameObject tracer = Instantiate(tracerPrefab, muzzle.position, Quaternion.LookRotation(muzzle.forward));
-
-        StartCoroutine(MoveTracer(tracer, muzzle.forward));
-
-        RaycastHit hit;
-
-        if (UnityEngine.Physics.Raycast(transform.position, transform.forward, out hit, range)) 
+        if (ispurchased == true)
         {
-            if (hit.collider.CompareTag("Enemy"))
-            {
-                Debug.Log("Hit enemy");
+           
+                GameObject tracer = Instantiate(tracerPrefab, muzzle.position, Quaternion.LookRotation(muzzle.forward));
+
+                StartCoroutine(MoveTracer(tracer, muzzle.forward));
+            
+                RaycastHit hit;
+            Debug.Log("Muzzle position: " + muzzle.position);
+            Debug.Log("Muzzle direction: " + muzzle.forward);
+            Debug.Log("Raycast range: " + range);
+            Debug.DrawRay(muzzle.position, muzzle.forward * range, Color.red, 2f);
+            if (UnityEngine.Physics.Raycast(muzzle.position, muzzle.forward, out hit, range))
+                {
+                Debug.Log("Raycast hit: " + hit.collider.name);
+
             }
+            else
+            {
+                Debug.Log("nothinhit");
+                
+            }
+            
+
+               
+
+            }
+
         }
-        Debug.DrawRay(transform.position,
-    transform.forward * 20f, Color.blue);
-
-        Debug.DrawRay(transform.position,
-            transform.up * 20f, Color.green);
-
-    }
     void Update()
     {
         if (Input.GetMouseButton(0))
         {
             Fire();
         }
+        
     }
 
     public void AIFire()
@@ -87,7 +98,9 @@ public class MachineGun : MonoBehaviour
         {
             Squeeze();
             hangtime = Time.time + firerate;
+           
         }
+        
     }
 
 }

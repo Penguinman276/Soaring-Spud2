@@ -12,6 +12,7 @@ public class UpgradeManager : MonoBehaviour
 {
     //player:
     public PlayerControls player;
+    public MachineGun mgscript;
     public Rigidbody playerrb;
     //gameobjects & stuff:
     public Button Speedupg;
@@ -31,8 +32,9 @@ public class UpgradeManager : MonoBehaviour
     public Button OpenWepMenu;
     public Button CloseWepMenu;
 
-    public Button ShortRangeMissile;
-    public Button LongRangeMissile;
+   // public Button ShortRangeMissile;
+   //public Button LongRangeMissile;
+   
     public Button OldGun;
     
     public float totaldistance;
@@ -48,6 +50,10 @@ public class UpgradeManager : MonoBehaviour
     public GameObject rocketbooster2;
     public GameObject wingsupg;
     public GameObject AntiGrav;
+    public GameObject GUN;
+    public GameObject OldWing1;
+    public GameObject OldWing2;
+    public GameObject OldWing3;
 
     //bools:
     public bool firstspeedupg;
@@ -75,6 +81,7 @@ public class UpgradeManager : MonoBehaviour
 
     void Start()
     {
+        mgscript.ispurchased = false;
         Speedupg.interactable = false;
         Agilityupg.interactable = false;
         Fuelrefill.interactable = false;
@@ -91,10 +98,10 @@ public class UpgradeManager : MonoBehaviour
         Fuelupg2.gameObject.SetActive(false);
         Fuelupg3.gameObject.SetActive(false);
 
-        ShortRangeMissile.gameObject.SetActive(false);
-        LongRangeMissile.gameObject.SetActive(false);
+      //  ShortRangeMissile.gameObject.SetActive(false);
+      //  LongRangeMissile.gameObject.SetActive(false);
         OldGun.gameObject.SetActive(false);
-
+        GUN.gameObject.SetActive(false);
         rocketbooster1.SetActive(false);
         rocketbooster2.SetActive(false);
         AntiGrav.SetActive(false);
@@ -111,8 +118,8 @@ public class UpgradeManager : MonoBehaviour
         lift2purchased = false;
         lift3purchased = false;
 
-        IR1purchased = false;
-        ARHpurchased = false;
+       // IR1purchased = false;
+      //  ARHpurchased = false;
         Gun1purchased = false;
 
         wingsupg.gameObject.SetActive(false);
@@ -125,35 +132,45 @@ public class UpgradeManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        UpdateUpgradeButtons();
         moneydisplay = "money: " + player.money;
         moneydis.text = moneydisplay;
         earnedmon.text = earnedmoneydisplay;
         earnedmoneydisplay = "Earnings:" + player.earnedmoney;
         if (wepmenu == true)
         {
-            if (player.gamestart == false && upgmenu == false)
+
+            if (player.gamestart == false && upgmenu == false && wepmenu == true)
             {
-                ShortRangeMissile.gameObject.SetActive(true);
-                LongRangeMissile.gameObject.SetActive(true);
+                //ShortRangeMissile.gameObject.SetActive(true);
+                // LongRangeMissile.gameObject.SetActive(true);
                 OldGun.gameObject.SetActive(true);
-                OpenUpgMenu.gameObject.SetActive(false);
-                CloseWepMenu.gameObject.SetActive(true);
+                OpenUpgMenu.gameObject.SetActive(true);
+                CloseWepMenu.gameObject.SetActive(false);
+                CloseWepMenu.interactable = true;
+                OpenWepMenu.interactable = true;
             }
-            else
+            else if (wepmenu == false)
             {
+                //CloseWepMenu.gameObject.SetActive(true);
                 OpenWepMenu.gameObject.SetActive(true);
                 OpenUpgMenu.gameObject.SetActive(true);
-
+                OpenWepMenu.interactable = true;
+                CloseWepMenu.interactable = true;
                 
             }
            
+        } else
+        {
+            OpenWepMenu.gameObject.SetActive(true) ;
+            OldGun.gameObject.SetActive(false);
         }
         if (upgmenu == true)
         {
             
             if (player.gamestart == false)
             {
-                UpdateUpgradeButtons();
+                
 
                 Speedupg.gameObject.SetActive(true);
                 Agilityupg.gameObject.SetActive(true);
@@ -177,15 +194,16 @@ public class UpgradeManager : MonoBehaviour
                 
                 CloseUpgMenu.gameObject.SetActive(true);
                 OpenUpgMenu.gameObject.SetActive(false);
-                OpenWepMenu.gameObject.SetActive(false) ;
-                CloseWepMenu.gameObject.SetActive(false);
+                OpenWepMenu.gameObject.SetActive(true) ;
+               // CloseWepMenu.gameObject.SetActive(false);
             } else
             {
 
                 CloseUpgMenu.gameObject.SetActive(false);
-                OpenUpgMenu.gameObject.SetActive(false); 
+                OpenUpgMenu.gameObject.SetActive(true); 
                 OpenWepMenu.gameObject.SetActive(true);
-                CloseWepMenu.gameObject.SetActive(false);
+              
+                //CloseWepMenu.gameObject.SetActive(false);
             }
             
         }
@@ -204,7 +222,7 @@ public class UpgradeManager : MonoBehaviour
                 OpenUpgMenu.gameObject.SetActive(true);
                 CloseUpgMenu.gameObject.SetActive(false); 
                 OpenWepMenu.gameObject.SetActive(true);
-                CloseWepMenu.gameObject.SetActive(false);
+               // CloseWepMenu.gameObject.SetActive(false);
             } else
             {
                 OpenUpgMenu.gameObject.SetActive(false) ;
@@ -220,6 +238,8 @@ public class UpgradeManager : MonoBehaviour
                 Fuelupg3.gameObject.SetActive(false);
                 Liftupg2.gameObject.SetActive(false);
                 Liftupg3.gameObject.SetActive(false);
+                OldGun.gameObject.SetActive(false);
+                
             }
 
             
@@ -306,6 +326,9 @@ public class UpgradeManager : MonoBehaviour
             lift2purchased = true;
             Liftupg2.interactable = false;
             wingsupg.gameObject.SetActive(true);
+            OldWing1.gameObject.SetActive(false);
+            OldWing2.gameObject.SetActive(false);
+            OldWing3.gameObject.SetActive(false);
         }
     }
     public void LiftUpg3()
@@ -319,44 +342,59 @@ public class UpgradeManager : MonoBehaviour
             AntiGrav.gameObject.SetActive(true);
         }
     }
-    public void Infared1()
-    {
+  //  public void Infared1()
+  //  {
        
-    }
-    public void ARH1()
-    {
-
-    }
+   // }
+ //   public void ARH1()
+   // {
+   //
+   // }
 
     public void GUN1()
     {
-
+        if (player.money >= 1000)
+        {
+            player.money -= 1000;
+            GUN.gameObject.SetActive(true);
+            Gun1purchased = true;
+            mgscript.ispurchased = true;
+            OldGun.interactable = false;
+            
+        }
+        
     }
 
     public void openupgrademenu()
     {
         upgmenu = true;
+        CloseUpgMenu.gameObject.SetActive(true);
         wepmenu = false;
     }
     public void closeupgrademenu()
     {
         upgmenu = false;
         OpenWepMenu.gameObject.SetActive(true);
+        OpenUpgMenu.gameObject.SetActive(true);
     }
     public void openweaponmenu()
     {
         wepmenu = true;
         upgmenu = false;
+        CloseWepMenu.gameObject.SetActive(true);
     }
     public void closeweaponmenu()
     {
         wepmenu = false;
-        upgmenu = true;
+        
+        OpenWepMenu.gameObject.SetActive(true);
     }
     void UpdateUpgradeButtons()
     {
-        ShortRangeMissile.interactable = !IR1purchased && player.money >= 3000;
-        LongRangeMissile.interactable = !ARHpurchased && player.money >= 10000;
+        
+        OldGun.interactable = !Gun1purchased && player.money >= 1000;
+        //ShortRangeMissile.interactable = !IR1purchased && player.money >= 3000;
+       // LongRangeMissile.interactable = !ARHpurchased && player.money >= 10000;
         Speedupg.interactable = !speed1purchased && player.money >= 300;
         Speed2upg.interactable = !speed2purchased && player.money >= 1000;
         

@@ -116,10 +116,10 @@ public class PlayerControls : MonoBehaviour
     private void FixedUpdate()
     {
         HandleInputs();
-       // Flyspeed = 50 * throttle;
+        // Flyspeed = 50 * throttle;
         //Flyspeed = Mathf.Clamp(Flyspeed, 0.0f, 50.0f);
         //earnedmoney = distancetrk.totalDistanceTraveled * 0.8f;
-        
+        Debug.DrawRay(transform.position, transform.forward * 200f, Color.blue);
         transform.position += transform.forward * Flyspeed * Time.deltaTime;
 
         
