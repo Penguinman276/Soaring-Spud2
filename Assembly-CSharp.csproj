@@ -73,6 +73,8 @@
     <Compile Include="Assets\Scripts\NewBehaviourScript.cs" />
     <Compile Include="Assets\Scripts\FPSLimiter.cs" />
     <Compile Include="Assets\Scripts\IRMissile.cs" />
+    <Compile Include="Assets\Scripts\LimitedTurret.cs" />
+    <Compile Include="Assets\Scripts\AIMachineGun.cs" />
     <Compile Include="Assets\Scripts\PlayerControls.cs" />
     <Compile Include="Assets\Scripts\CameraController.cs" />
     <Compile Include="Assets\Scripts\distancetracker.cs" />

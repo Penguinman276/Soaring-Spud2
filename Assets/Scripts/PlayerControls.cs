@@ -37,6 +37,7 @@ public class PlayerControls : MonoBehaviour
     public GameObject continuebutton;
     public Vector3 startpos;
     Quaternion orignialrotation;
+    public EnemyAI enemy;
 
    
     public float throttleIncrement = 0.01f;
@@ -119,7 +120,7 @@ public class PlayerControls : MonoBehaviour
         // Flyspeed = 50 * throttle;
         //Flyspeed = Mathf.Clamp(Flyspeed, 0.0f, 50.0f);
         //earnedmoney = distancetrk.totalDistanceTraveled * 0.8f;
-        Debug.DrawRay(transform.position, transform.forward * 200f, Color.blue);
+        
         transform.position += transform.forward * Flyspeed * Time.deltaTime;
 
         
@@ -206,6 +207,7 @@ public class PlayerControls : MonoBehaviour
         rb.constraints = RigidbodyConstraints.FreezeAll;
         transform.position = startpos;
         Flyspeed = 0;
+        enemy.transform.position = enemy.originalposisiton;
         
     
     }

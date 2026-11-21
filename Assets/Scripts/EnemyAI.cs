@@ -10,7 +10,7 @@ public class EnemyAI : MonoBehaviour
     public PlayerControls player;
     public float Velo;
 
-    public MachineGun machineGun;
+    public AIMachineGun machineGun;
 
     [Header("Enemy AI")]
     public float detectionRange = 1000f;
@@ -19,13 +19,14 @@ public class EnemyAI : MonoBehaviour
     public float cruiseThrottle = 0.75f;
     public float attackThrottle = 1f;
     public float throttleChangeSpeed = 0.3f;
-
+    public float health = 100f;
     private float horizontalInput;
     private float verticalInput;
 
 
     public Transform target;
-
+    public Vector3 originalposisiton;
+    
     
     
     
@@ -70,9 +71,9 @@ public class EnemyAI : MonoBehaviour
     void Start()
     {
         
-      
-        Quaternion orignialrotation = transform.rotation;
         
+        Quaternion orignialrotation = transform.rotation;
+        originalposisiton = transform.position;
         gamestart = true;
         upgdrag = 3;
 
@@ -139,10 +140,6 @@ public class EnemyAI : MonoBehaviour
     private void FixedUpdate()
     {
         CalculateAIInputs();
-        Flyspeed = 60 * throttle;
-        Flyspeed = Mathf.Clamp(Flyspeed, 0.0f, 50.0f);
-       
-        transform.position += transform.forward * Flyspeed * Time.deltaTime;
 
 
 
@@ -156,8 +153,13 @@ public class EnemyAI : MonoBehaviour
              float pitch = verticalInput * 60f * Time.deltaTime;
              float roll = horizontalInput * 90f * Time.deltaTime;
             transform.Rotate(pitch, 0f, roll, Space.Self);
+            
+            Flyspeed = 60 * throttle;
+            Flyspeed = Mathf.Clamp(Flyspeed, 0.0f, 50.0f);
 
+            transform.position += transform.forward * Flyspeed * Time.deltaTime;
 
+            
 
 
 
@@ -218,11 +220,11 @@ public class EnemyAI : MonoBehaviour
 
         if (distance < 400f && angle < 8f)
         {
-            machineGun.AIFire();
+           // machineGun.AIFire();
         }
         }
 
-
+   
 
 
 

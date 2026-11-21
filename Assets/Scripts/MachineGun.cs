@@ -9,10 +9,10 @@ public class MachineGun : MonoBehaviour
     public GameObject tracerPrefab;
     public Transform muzzle;
     public bool ispurchased;
-    public float tracerSpeed = 200f;
+    public float tracerSpeed = 100f;
     public float tracerLifetime = 2.5f;
 
-    public float range = 1000;
+    public float range = 2000;
     public float firerate;
 
     private float hangtime;
@@ -21,7 +21,7 @@ public class MachineGun : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        range = 2000;
     }
     System.Collections.IEnumerator MoveTracer(
     GameObject tracer, Vector3 direction)
@@ -57,14 +57,14 @@ public class MachineGun : MonoBehaviour
                 StartCoroutine(MoveTracer(tracer, muzzle.forward));
             
                 RaycastHit hit;
-            Debug.Log("Muzzle position: " + muzzle.position);
-            Debug.Log("Muzzle direction: " + muzzle.forward);
+            
+            
             Debug.Log("Raycast range: " + range);
             Debug.DrawRay(muzzle.position, muzzle.forward * range, Color.red, 2f);
             if (UnityEngine.Physics.Raycast(muzzle.position, muzzle.forward, out hit, range))
                 {
                 Debug.Log("Raycast hit: " + hit.collider.name);
-
+                
             }
             else
             {
