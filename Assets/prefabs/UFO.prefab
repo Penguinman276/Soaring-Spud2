@@ -344,7 +344,7 @@ MonoBehaviour:
   attackThrottle: 1
   throttleChangeSpeed: 0.3
   health: 100
-  target: {fileID: 0}
+  target: {fileID: 5453019699758972939, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
   originalposisiton: {x: 0, y: 0, z: 0}
   throttleIncrement: 0.01
   disable: {fileID: 0}
@@ -419,6 +419,7 @@ MonoBehaviour:
   tracerLifetime: 2.5
   range: 2000
   firerate: 0
+  player: {fileID: 0}
 --- !u!114 &5260084060830416276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -431,9 +432,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 461da83c69bd32540be1ebb5f4d5c22b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  turretRoot: {fileID: 0}
-  barrelPivot: {fileID: 0}
+  target: {fileID: 5453019699758972939, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
+  turretRoot: {fileID: 1670719070957102780}
+  barrelPivot: {fileID: 1670719070957102780}
   horizontalLimit: 65
   minElevation: -10
   maxElevation: 35

@@ -70,13 +70,17 @@ public class EnemyAI : MonoBehaviour
 
     void Start()
     {
-        
-        
+        GameObject playerObject = GameObject.FindGameObjectWithTag("player");
+
         Quaternion orignialrotation = transform.rotation;
         originalposisiton = transform.position;
         gamestart = true;
         upgdrag = 3;
-
+        if (playerObject != null)
+        {
+            target = playerObject.transform;
+            player = playerObject.GetComponent<PlayerControls>();
+        }
 
     }
     private void CalculateAIInputs()

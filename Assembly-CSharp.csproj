@@ -65,12 +65,14 @@
     <Compile Include="Assets\Scripts\Physics.cs" />
     <Compile Include="Assets\Scripts\MachineGun.cs" />
     <Compile Include="Assets\Scripts\disable.cs" />
+    <Compile Include="Assets\Scripts\EnemySpawner.cs" />
     <Compile Include="Assets\Scripts\TerrainManager.cs" />
     <Compile Include="Assets\Scripts\SceneManager.cs" />
     <Compile Include="Assets\Scripts\MeshGenerator.cs" />
-    <Compile Include="Assets\Scripts\SpawnManager.cs" />
+    <Compile Include="Assets\Scripts\EnemyCounter.cs" />
     <Compile Include="Assets\Scripts\EnemyAI.cs" />
     <Compile Include="Assets\Scripts\NewBehaviourScript.cs" />
+    <Compile Include="Assets\Scripts\RingManager.cs" />
     <Compile Include="Assets\Scripts\FPSLimiter.cs" />
     <Compile Include="Assets\Scripts\IRMissile.cs" />
     <Compile Include="Assets\Scripts\LimitedTurret.cs" />

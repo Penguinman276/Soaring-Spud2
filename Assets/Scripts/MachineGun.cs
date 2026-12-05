@@ -17,7 +17,7 @@ public class MachineGun : MonoBehaviour
 
     private float hangtime;
 
-   
+    public EnemyAI enemyai;
     // Start is called before the first frame update
     void Start()
     {
@@ -63,12 +63,17 @@ public class MachineGun : MonoBehaviour
             Debug.DrawRay(muzzle.position, muzzle.forward * range, Color.red, 2f);
             if (UnityEngine.Physics.Raycast(muzzle.position, muzzle.forward, out hit, range))
                 {
-                Debug.Log("Raycast hit: " + hit.collider.name);
-                
+                if (hit.collider.CompareTag("Enemy"))
+                {
+                    Debug.Log("hit");
+                    enemyai.health -= 1;
+
+                }
+
             }
             else
             {
-                Debug.Log("nothinhit");
+               
                 
             }
             

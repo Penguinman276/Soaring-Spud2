@@ -43,6 +43,7 @@ public class PlayerControls : MonoBehaviour
     public float throttleIncrement = 0.01f;
   
     private float throttle;
+    public float phealth;
     public float maxfuel = 100;
       public float fuel = 100;
     public disable disable;
@@ -56,10 +57,11 @@ public class PlayerControls : MonoBehaviour
     private float pitch;
     private float roll;
     public float upgdrag;
+    
 
     public string fueldisplay;
     public Text fueltxt;
-
+    
     
 
     public bool gamestart;
@@ -123,8 +125,11 @@ public class PlayerControls : MonoBehaviour
         
         transform.position += transform.forward * Flyspeed * Time.deltaTime;
 
-        
-        
+
+        if (phealth == 100f)
+        {
+            EndGame();
+        }
             float horizontalInput = Input.GetAxis("Yaw");
             float verticalInput = Input.GetAxis("Pitch");
         
@@ -207,8 +212,8 @@ public class PlayerControls : MonoBehaviour
         rb.constraints = RigidbodyConstraints.FreezeAll;
         transform.position = startpos;
         Flyspeed = 0;
-        enemy.transform.position = enemy.originalposisiton;
         
+        phealth = 100f;
     
     }
       
@@ -232,7 +237,7 @@ public class PlayerControls : MonoBehaviour
         rb.drag = upgdrag;
         rb.constraints = RigidbodyConstraints.None;
         fuel = maxfuel;
-        
+        phealth = 100f;
        
        // upgmanager.Speedupg.interactable = false;
       //  upgmanager.Agilityupg.interactable = false;

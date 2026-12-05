@@ -13,8 +13,10 @@ public class AIMachineGun : MonoBehaviour
     public float range = 2000;
     public float firerate;
 
+
     private float hangtime;
 
+    public PlayerControls player;
 
     // Start is called before the first frame update
     void Start()
@@ -60,12 +62,16 @@ public class AIMachineGun : MonoBehaviour
             Debug.DrawRay(muzzle.position, muzzle.forward * range, Color.blue, 2f);
             if (UnityEngine.Physics.Raycast(muzzle.position, muzzle.forward, out hit, range))
             {
-                Debug.Log("Raycast hit: " + hit.collider.name);
-
+            if (hit.collider.CompareTag("player"))
+            {
+                Debug.Log("hit");
+                player.phealth -= 1;
+                
+            }
             }
             else
             {
-                Debug.Log("nothinhit");
+                
 
             }
 
