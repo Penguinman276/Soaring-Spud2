@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -7,6 +8,7 @@ public class EnemySpawner : MonoBehaviour
     [Header("Enemy")]
     public GameObject enemyPrefab;
     public Transform player;
+    public PlayerControls playerControls;
 
     [Header("Spawning")]
     public float spawnRadius = 500f;
@@ -15,24 +17,26 @@ public class EnemySpawner : MonoBehaviour
     public distancetracker distracker;
     public float spawnHeight = 200f;
     public float spawnInterval = 10f;
-    public int maxEnemies = 3;
+    public int maxEnemies = 1;
     
     private int activeEnemies;
 
+    bool enemySpawned;
     void Start()
     {
         StartCoroutine(SpawnEnemies());
         GameObject distrack = GameObject.FindGameObjectWithTag("distrack");
-        //distracker = distrack.GetComponent<Distancetracker>
+        distracker = distrack.GetComponent<distancetracker>();
     }
 
     IEnumerator SpawnEnemies()
     {
         while (true)
         {
-            if (activeEnemies < maxEnemies)
+            if (activeEnemies < maxEnemies && distracker.distancefromstart >= minSpawnDistance)
             {
                 SpawnEnemy();
+                enemySpawned = true;
             }
 
             yield return new WaitForSeconds(spawnInterval);
@@ -43,7 +47,7 @@ public class EnemySpawner : MonoBehaviour
     {
         if (player == null || enemyPrefab == null)
             return;
-        if (distrack)
+        
         // Pick a random direction around the player
         Vector3 direction = Random.onUnitSphere;
 
@@ -66,7 +70,7 @@ public class EnemySpawner : MonoBehaviour
 
         Quaternion spawnRotation =
             Quaternion.LookRotation(lookDirection);
-
+       
         GameObject enemy = Instantiate(
             enemyPrefab,
             spawnPosition,
@@ -85,6 +89,17 @@ public class EnemySpawner : MonoBehaviour
     public void EnemyDestroyed()
     {
         activeEnemies--;
+    }
+
+    private void Update()
+    {
+        if (playerControls.gamestart == false)
+        {
+            maxEnemies = 0;
+        } else
+        {
+            maxEnemies = 1;
+        }
     }
 }
 

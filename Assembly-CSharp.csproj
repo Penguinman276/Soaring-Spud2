@@ -60,26 +60,26 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.26f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Scripts\UpgradeManager.cs" />
-    <Compile Include="Assets\Scripts\StartScript.cs" />
-    <Compile Include="Assets\Scripts\Physics.cs" />
-    <Compile Include="Assets\Scripts\MachineGun.cs" />
-    <Compile Include="Assets\Scripts\disable.cs" />
-    <Compile Include="Assets\Scripts\EnemySpawner.cs" />
-    <Compile Include="Assets\Scripts\TerrainManager.cs" />
-    <Compile Include="Assets\Scripts\SceneManager.cs" />
-    <Compile Include="Assets\Scripts\MeshGenerator.cs" />
-    <Compile Include="Assets\Scripts\EnemyCounter.cs" />
-    <Compile Include="Assets\Scripts\EnemyAI.cs" />
-    <Compile Include="Assets\Scripts\NewBehaviourScript.cs" />
-    <Compile Include="Assets\Scripts\RingManager.cs" />
-    <Compile Include="Assets\Scripts\FPSLimiter.cs" />
-    <Compile Include="Assets\Scripts\IRMissile.cs" />
-    <Compile Include="Assets\Scripts\LimitedTurret.cs" />
-    <Compile Include="Assets\Scripts\AIMachineGun.cs" />
-    <Compile Include="Assets\Scripts\PlayerControls.cs" />
-    <Compile Include="Assets\Scripts\CameraController.cs" />
-    <Compile Include="Assets\Scripts\distancetracker.cs" />
+    <Compile Include="Assets\Scripts\Misc\distancetracker.cs" />
+    <Compile Include="Assets\Scripts\Misc\RingManager.cs" />
+    <Compile Include="Assets\Scripts\AI\EnemyAI.cs" />
+    <Compile Include="Assets\Scripts\UI\StartScript.cs" />
+    <Compile Include="Assets\Scripts\UI\UpgradeManager.cs" />
+    <Compile Include="Assets\Scripts\Weapon\LimitedTurret.cs" />
+    <Compile Include="Assets\Scripts\Weapon\IRMissile.cs" />
+    <Compile Include="Assets\Scripts\Misc\CameraController.cs" />
+    <Compile Include="Assets\Scripts\Physics\PlayerControls.cs" />
+    <Compile Include="Assets\Scripts\UI\SceneManager.cs" />
+    <Compile Include="Assets\Scripts\UI\disable.cs" />
+    <Compile Include="Assets\Scripts\Physics\Physics.cs" />
+    <Compile Include="Assets\Scripts\UI\Radar.cs" />
+    <Compile Include="Assets\Scripts\Weapon\AIMachineGun.cs" />
+    <Compile Include="Assets\Scripts\AI\EnemySpawner.cs" />
+    <Compile Include="Assets\Scripts\Physics\MeshGenerator.cs" />
+    <Compile Include="Assets\Scripts\Physics\TerrainManager.cs" />
+    <Compile Include="Assets\Scripts\Weapon\MachineGun.cs" />
+    <Compile Include="Assets\Scripts\AI\EnemyCounter.cs" />
+    <Compile Include="Assets\Scripts\Misc\FPSLimiter.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

@@ -1735,7 +1735,7 @@ PrefabInstance:
       objectReference: {fileID: 797531225}
     - target: {fileID: 5348439321362317696, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: m_VersionIndex
-      value: 869
+      value: 881
       objectReference: {fileID: 0}
     - target: {fileID: 5453019699758972939, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1786,6 +1786,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5701735979161914988, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
+      propertyPath: enemyspawn
+      value: 
+      objectReference: {fileID: 792013188}
+    - target: {fileID: 5701735979161914988, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: tracerSpeed
       value: 200
       objectReference: {fileID: 0}
@@ -1811,7 +1815,7 @@ PrefabInstance:
       objectReference: {fileID: 994253602}
     - target: {fileID: 6030071010374694201, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: m_VersionIndex
-      value: 870
+      value: 882
       objectReference: {fileID: 0}
     - target: {fileID: 6180525297392187523, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: m_Enabled
@@ -1839,7 +1843,7 @@ PrefabInstance:
       objectReference: {fileID: 318726284}
     - target: {fileID: 7971273442340788371, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: m_VersionIndex
-      value: 870
+      value: 882
       objectReference: {fileID: 0}
     - target: {fileID: 8112072732054681776, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: m_Mesh
@@ -1847,7 +1851,7 @@ PrefabInstance:
       objectReference: {fileID: 335553207}
     - target: {fileID: 8112072732054681776, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: m_VersionIndex
-      value: 869
+      value: 881
       objectReference: {fileID: 0}
     - target: {fileID: 8174108323177515186, guid: ada2ff1994bf7fa4e9d8a49a978598c2, type: 3}
       propertyPath: m_Enabled
@@ -2770,11 +2774,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf3d76b4eaea12a43ac074746c73ce01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 5837585695062759528, guid: edc15896b5258f94aa14f2048de50163, type: 3}
+  enemyPrefab: {fileID: 1293369716418732427, guid: edc15896b5258f94aa14f2048de50163, type: 3}
   player: {fileID: 661493829}
+  playerControls: {fileID: 764336505}
   spawnRadius: 500
   minSpawnDistance: 500
-  distrack: {fileID: 0}
+  distrack: {fileID: 1193464450}
+  distracker: {fileID: 1193464455}
   spawnHeight: 200
   spawnInterval: 10
   maxEnemies: 3
@@ -3066,7 +3072,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323c4b761fd28d14ba5f2198ff868356, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 764336506}
+  player: {fileID: 661493829}
   chunkPrefab: {fileID: 904250451}
   chunkSize: 175
   viewDistance: 10

@@ -19,15 +19,16 @@ public class EnemyAI : MonoBehaviour
     public float cruiseThrottle = 0.75f;
     public float attackThrottle = 1f;
     public float throttleChangeSpeed = 0.3f;
-    public float health = 100f;
+    public float health;
     private float horizontalInput;
     private float verticalInput;
 
 
+
     public Transform target;
     public Vector3 originalposisiton;
-    
-    
+
+    public ParticleSystem explosioneffect;
     
     
   
@@ -81,7 +82,8 @@ public class EnemyAI : MonoBehaviour
             target = playerObject.transform;
             player = playerObject.GetComponent<PlayerControls>();
         }
-
+        health = 100f;
+        explosioneffect.Stop();
     }
     private void CalculateAIInputs()
     {
@@ -127,11 +129,11 @@ public class EnemyAI : MonoBehaviour
     {
 
 
-        Debug.DrawRay(transform.position,
-    transform.forward * 20f, Color.blue);
+      //  Debug.DrawRay(transform.position,
+   // transform.forward * 20f, Color.blue);
 
-        Debug.DrawRay(transform.position,
-            transform.up * 20f, Color.green);
+      //  Debug.DrawRay(transform.position,
+         //   transform.up * 20f, Color.green);
 
     }
 
@@ -147,9 +149,11 @@ public class EnemyAI : MonoBehaviour
 
 
 
-       
 
-
+        if (health <= 0)
+        {
+            Destroyed();
+        }
 
 
         if (player.gamestart == true)
@@ -158,7 +162,7 @@ public class EnemyAI : MonoBehaviour
              float roll = horizontalInput * 90f * Time.deltaTime;
             transform.Rotate(pitch, 0f, roll, Space.Self);
             
-            Flyspeed = 60 * throttle;
+            Flyspeed = 250 * throttle;
             Flyspeed = Mathf.Clamp(Flyspeed, 0.0f, 50.0f);
 
             transform.position += transform.forward * Flyspeed * Time.deltaTime;
@@ -228,6 +232,12 @@ public class EnemyAI : MonoBehaviour
         }
         }
 
+    void Destroyed()
+    {
+        explosioneffect.Play();
+        rb.useGravity = true;
+        Destroy(gameObject, 2f);
+    }
    
 
 

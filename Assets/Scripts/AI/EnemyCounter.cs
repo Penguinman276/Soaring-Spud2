@@ -5,7 +5,7 @@ using UnityEngine;
 public class EnemyCounter : MonoBehaviour
 {
     public EnemySpawner spawner;
-
+    
     private void OnDestroy()
     {
         if (spawner != null)

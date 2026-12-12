@@ -126,7 +126,7 @@ public class PlayerControls : MonoBehaviour
         transform.position += transform.forward * Flyspeed * Time.deltaTime;
 
 
-        if (phealth == 100f)
+        if (phealth <= 0f)
         {
             EndGame();
         }
@@ -167,6 +167,7 @@ public class PlayerControls : MonoBehaviour
             fuel = 0;
             upgmanager.OpenUpgMenu.gameObject.SetActive(true);
             upgmanager.CloseUpgMenu.gameObject.SetActive(true);
+            
 
         }
         
@@ -198,18 +199,19 @@ public class PlayerControls : MonoBehaviour
 
     public void EndGame() {
         gamestart = false;
-    continuebutton.SetActive(true);
-    money = money + earnedmoney;
-    distancetrk.totalDistanceTraveled = 0;
+        continuebutton.SetActive(true);
+        money = money + earnedmoney;
+        earnedmoney = 0;
+        distancetrk.totalDistanceTraveled = 0;
         transform.position = startpos;
         transform.rotation = orignialrotation;
-    rb.velocity = UnityEngine.Vector3.zero;
-    rb.angularVelocity = UnityEngine.Vector3.zero;
+        rb.velocity = UnityEngine.Vector3.zero;
+        rb.angularVelocity = UnityEngine.Vector3.zero;
     
         rb.constraints = RigidbodyConstraints.FreezeAll;
-    throttle = 0f;
+        throttle = 0f;
         
-        rb.constraints = RigidbodyConstraints.FreezeAll;
+        
         transform.position = startpos;
         Flyspeed = 0;
         
@@ -244,10 +246,11 @@ public class PlayerControls : MonoBehaviour
       //  upgmanager.Fuelrefill.interactable = false;
         distancetrk.totalDistanceTraveled = 0;
         upgmanager.earnedmoneydisplay = string.Empty;
-        earnedmoney = 0;
+       
         Time.timeScale = 1f;
         rb.drag = upgmanager.playerrb.drag;
         continuebutton.SetActive(false);
+        gamestart = true;
 
     }
 }

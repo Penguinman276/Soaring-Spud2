@@ -17,7 +17,9 @@ public class MachineGun : MonoBehaviour
 
     private float hangtime;
 
+    public GameObject enemyObject;
     public EnemyAI enemyai;
+    public EnemySpawner enemyspawn;
     // Start is called before the first frame update
     void Start()
     {
@@ -89,7 +91,10 @@ public class MachineGun : MonoBehaviour
         {
             Fire();
         }
-        
+       
+        enemyObject = GameObject.FindGameObjectWithTag("Enemy");
+        enemyai = enemyObject.GetComponent<EnemyAI>();
+
     }
 
     public void AIFire()
